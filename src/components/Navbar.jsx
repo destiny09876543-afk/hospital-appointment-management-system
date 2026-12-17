@@ -1,11 +1,13 @@
-const links = [
-  { id: "home", label: "Home" },
-  { id: "patient", label: "Register Patient" },
-  { id: "book", label: "Book Appointment" },
-  { id: "appointments", label: "Appointments" },
-];
+function Navbar({ currentUser, page, onChangePage, onOpenAuth, onLogout }) {
+  const links = [{ id: "home", label: "Home" }];
 
-function Navbar({ page, onChangePage }) {
+
+  if (currentUser) {
+    links.push({ id: "patient", label: "Register Patient" });
+    links.push({ id: "book", label: "Book Appointment" });
+    links.push({ id: "appointments", label: "Appointments" });
+  }
+
   return (
     <nav className="navbar" aria-label="Main">
       <button type="button" className="brand" onClick={() => onChangePage("home")}>
@@ -27,6 +29,26 @@ function Navbar({ page, onChangePage }) {
             {link.label}
           </button>
         ))}
+      </div>
+
+      <div className="nav-actions">
+        {currentUser ? (
+          <>
+            <span className="hello">Hello, {currentUser.fullName}</span>
+            <button type="button" className="btn-outline" onClick={onLogout}>
+              Log out
+            </button>
+          </>
+        ) : (
+          <>
+            <button type="button" className="btn-outline" onClick={() => onOpenAuth("login")}>
+              Log in
+            </button>
+            <button type="button" className="btn-fill" onClick={() => onOpenAuth("signup")}>
+              Sign up
+            </button>
+          </>
+        )}
       </div>
     </nav>
   );
