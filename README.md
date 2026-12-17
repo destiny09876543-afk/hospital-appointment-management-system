@@ -86,4 +86,5 @@ src/
 ![Status update](screenshots/status.png)
 
 ## Deployed Link
+https://hospital-appointment-management-sys-mu.vercel.app
 
