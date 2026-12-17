@@ -7,7 +7,6 @@ function Landing({ currentUser, patients, appointments, onOpenAuth, onChangePage
     <>
       <section className="hero">
         <div>
-          <p className="eyebrow">Hospital Appointment Management System</p>
           <h1 style={{ color: "#0f6e6e" }}>Your Health, Our Priority</h1>
           <p className="hero-sub">
             A simple way for clinic staff to register patients, book appointments
