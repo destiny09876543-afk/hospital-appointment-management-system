@@ -12,7 +12,7 @@ function Navbar({ page, onChangePage }) {
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0f6e6e" />
         </svg>
-        CarePlus Clinic
+        AlwaysCare Clinic
       </button>
 
       <div className="nav-links">
